@@ -1,0 +1,36 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.hasChildren(['username', 'email', 'createdAt'])"
+      }
+    },
+    "onlineUsers": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData == null || newData.hasChildren(['username', 'room', 'lastSeen'])"
+      }
+    },
+    "messages": {
+      "$room": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$messageId": {
+          ".validate": "newData.hasChildren(['userId', 'username', 'text', 'timestamp', 'room']) && newData.child('userId').val() == auth.uid"
+        }
+      }
+    },
+    "typing": {
+      "$room": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid == $uid",
+          ".validate": "newData == null || newData.hasChildren(['username', 'timestamp'])"
+        }
+      }
+    }
+  }
+}

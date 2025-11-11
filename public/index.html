@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NinoRoom - Real-time Chat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Authentication Screen -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-container">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <h1>NinoRoom</h1>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <div id="login-error" class="error-message"></div>
+            </form>
+
+            <form id="signup-form" class="auth-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="signup-username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+                <div id="signup-error" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="screen">
+        <div class="chat-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fas fa-comments"></i>
+                        <h2>NinoRoom</h2>
+                    </div>
+                    <div class="user-info">
+                        <img id="user-avatar" src="assets/icons/default-avatar.png" alt="Avatar">
+                        <span id="current-username">User</span>
+                        <button id="logout-btn" class="btn-icon" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="online-users">
+                    <h3>Online Users <span id="online-count">0</span></h3>
+                    <div id="users-list" class="users-list"></div>
+                </div>
+
+                <div class="room-list">
+                    <h3>Chat Rooms</h3>
+                    <div class="rooms">
+                        <div class="room active" data-room="general"># General</div>
+                        <div class="room" data-room="random"># Random</div>
+                        <div class="room" data-room="help"># Help</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Chat Area -->
+            <div class="main-chat">
+                <div class="chat-header">
+                    <div class="room-info">
+                        <i class="fas fa-hashtag"></i>
+                        <span id="current-room">General</span>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn-icon" title="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="btn-icon" title="Settings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="messages-container" class="messages-container">
+                    <div class="welcome-message">
+                        <i class="fas fa-comments"></i>
+                        <h3>Welcome to NinoRoom!</h3>
+                        <p>Start chatting in #general</p>
+                    </div>
+                </div>
+
+                <div id="typing-indicator" class="typing-indicator"></div>
+
+                <div class="message-input-area">
+                    <div class="input-actions">
+                        <button class="btn-icon" title="Emoji">
+                            <i class="far fa-smile"></i>
+                        </button>
+                        <button class="btn-icon" title="Attach File">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                    </div>
+                    <input type="text" id="message-input" placeholder="Type your message..." maxlength="1000">
+                    <button id="send-btn" class="btn-primary" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/chat.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
